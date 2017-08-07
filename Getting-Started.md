@@ -24,25 +24,25 @@ The primary reason for not simply reusing the existing BindingFlags enumeration 
 The solution is an immutable struct called Flags, which exposes static fields for every supported value of BindingFlags as well as a number of Fasterflect-specific additions. There are also static fields that provide access to the most commonly used combinations of Flags, which makes it easier to create new custom combinations.
 ### BindingFlags values defined on Flags
 
-Unless otherwise is noted in the descriptions below these flags do the same as the corresponding BindingFlags. You can find examples of how to use these flags on the Standard Queries page.
-Public Include public members in the search.
-NonPublic Include non-public (protected, internal and private) members in the search.
-Instance Include instance members in the search.
-Static Include static members in the search.
-IgnoreCase Use case-insensitive comparisons (StringComparison.OrdinalIgnoreCase) when querying for members by name or substring. The default is to perform case-sensitive comparisons (StringComparison.Ordinal).
-DeclaredOnly Only search for members declared on the type being reflected on, ignoring members from base types.
-ExactBinding Match parameter types exactly rather than by assignment compatibility. Note that this flag is respected by Fasterflect even in cases where normal Reflection calls would ignore it.
-None This represents the empty set of flags and corresponds to the unmapped BindingFlags.Default value. A different name was chosen because Fasterflect does not use the empty set of flags as its default.
+Unless otherwise is noted in the descriptions below these flags do the same as the corresponding [BindingFlags][MSDNBindingFlags]. You can find examples of how to use these flags on the [[Standard Queries]] page.
+* **Public** Include public members in the search.
+* **NonPublic** Include non-public (protected, internal and private) members in the search.
+* **Instance** Include instance members in the search.
+* **Static** Include static members in the search.
+* **IgnoreCase** Use case-insensitive comparisons (StringComparison.OrdinalIgnoreCase) when querying for members by name or substring. The default is to perform case-sensitive comparisons (StringComparison.Ordinal).
+* **DeclaredOnly** Only search for members declared on the type being reflected on, ignoring members from base types.
+* **ExactBinding** Match parameter types exactly rather than by assignment compatibility. Note that this flag is respected by Fasterflect even in cases where normal Reflection calls would ignore it.
+* **None** This represents the empty set of flags and corresponds to the unmapped BindingFlags.Default value. A different name was chosen because Fasterflect does not use the empty set of flags as its default.
 
 As you may have noticed, the FlattenHierarchy flag is not listed above. This is because Fasterflect will include members from anywhere in the type hierarchy by default, regardless of whether you are querying for instance or static members. None of the BindingFlags values related to accessing members are supported as Fasterflect provides an alternate API to provide these capabilities. It should also be noted that Fasterflect will never return any members defined on the System.Object base class as it would be both faster and easier to access these directly.
 ### Fasterflect-specific Flags values
 
 These flags allow Fasterflect to provide querying capabilities that go beyond what is found in standard reflection. You can find examples of how to use these flags on the Advanced Queries page.
-PartialNameMatch Querying for named members will use partial matching (using string.Contains) instead of looking for an exact match (string.Equals).
-TrimExplicitlyImplemented Querying for named members will strip off the namespace and interface name from explicitly implemented members before doing any comparison operations. Use this when you want to include explicitly implemented members in the search.
-ExcludeExplicitlyImplemented Querying for members will exclude explicitly implemented interface members.
-ExcludeBackingMembers Querying for members will exclude backing members. This includes backing fields for automatic properties, the getter/setter methods for properties, as well as overridden virtual methods.
-ExcludeHiddenMembers Querying for members will exclude base members that have either been overridden or shadowed. This is implemented by comparing member names (and for methods, also the method signature; method return types are not considered). Only the first unique match is included.
+* **PartialNameMatch** Querying for named members will use partial matching (using string.Contains) instead of looking for an exact match (string.Equals).
+* **TrimExplicitlyImplemented** Querying for named members will strip off the namespace and interface name from explicitly implemented members before doing any comparison operations. Use this when you want to include explicitly implemented members in the search.
+* **ExcludeExplicitlyImplemented** Querying for members will exclude explicitly implemented interface members.
+* **ExcludeBackingMembers** Querying for members will exclude backing members. This includes backing fields for automatic properties, the getter/setter methods for properties, as well as overridden virtual methods.
+* **ExcludeHiddenMembers** Querying for members will exclude base members that have either been overridden or shadowed. This is implemented by comparing member names (and for methods, also the method signature; method return types are not considered). Only the first unique match is included.
 ### Flags combinations
 
 * **AnyVisibility** _Public_ | _NonPublic_
@@ -59,3 +59,5 @@ Fasterflect will use either InstanceAnyVisibility or StaticAnyVisibility (depend
 Fasterflect uses light-weight code generation (LWCG) using dynamic methods to speed up access operations, i.e. method invocation, field value retrieval etc. (unfortunately, the same cannot be done for the lookup operations). Although generating the dynamic method is very fast it takes a significant amount of time to JIT-compile the code. To minimize this overhead Fasterflect caches all of the dynamic methods it creates. The underlying cache is thread safe and cache entries are wrapped in WeakReference objects to allow them to be reclaimed by the garbage collector if you're running low on memory. As such you don't really need to worry about the presence of the cache, since it operates silently and safely behind the scenes. 
 
 However, it is worth noting that invoking the dynamic method generated by Fasterflect directly avoids the cache lookup, which for repeated operations can provide a significant speed boost. If you have performance-critical code this option is worth keeping in mind. Head over to the [[Benchmarks]] page to see some numbers on the performance differences or jump directly to [[Using Delegates]] to learn how to take advantage of this.
+
+[MSDNBindingFlags]: http://msdn.microsoft.com/en-us/library/system.reflection.bindingflags(VS.100).aspx
