@@ -8,7 +8,7 @@ Enjoy your stay and thank you for using Fasterflect!
 ## Documentation Index
 
 * [[Getting Started]] New users should read this first to learn important things about the library.
-* [[Querying Introduces]] the Fasterflect API for inspection of assemblies, types and their members
+* [[Querying]] Introduces the Fasterflect API for inspection of assemblies, types and their members
     * [[Standard Queries]] Explains how Fasterflect can be used as a replacement for standard Reflection lookup operations
     * [[Advanced Queries]] Explains the Fasterflect querying capabilities not available with standard Reflection
 * [[Accessing]] Introduces the Fasterflect API for constructing instances and accessing members
